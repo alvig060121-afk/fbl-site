@@ -15,6 +15,7 @@ const components = [
   ['catalog-viewer', 'initCatalogViewer'],
   ['signals', 'initSignals'],
   ['calculator', 'initCalculator'],
+  ['container-calc', 'initContainerCalc'],
   ['analytics', 'initAnalytics'],
 ];
 

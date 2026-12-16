@@ -29,6 +29,8 @@
 .calc__res .btn{margin-top:20px;width:100%}
 .calc__res .btn[hidden]{display:none}
 .calc__fine{margin-top:14px;font-size:13px;line-height:1.45;color:rgba(255,255,255,.62)}
+.calc__check{grid-column:1/-1;display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink);cursor:pointer}
+.calc__check input{width:18px;height:18px;accent-color:var(--accent)}
 .calc__formula{font-family:var(--f-mono);font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:var(--r-sm);padding:2px 6px;white-space:nowrap}
 @media (max-width:1080px){
   .calc{grid-template-columns:minmax(0,1fr)}
