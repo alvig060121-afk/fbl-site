@@ -34,4 +34,5 @@
 .case-fig{margin:0}
 .case-fig img{display:block;width:100%;height:auto;border-radius:var(--r-lg)}
 .case-fig figcaption{margin-top:10px;font-size:14px;line-height:1.5;color:var(--muted)}
-@media (max-width:760px){.case-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.case-figs{grid-template-columns:minmax(0,1fr)}}
+.case-figs--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.case-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.case-figs,.case-figs--3{grid-template-columns:minmax(0,1fr)}}
