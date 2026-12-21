@@ -16,6 +16,7 @@ const components = [
   ['signals', 'initSignals'],
   ['calculator', 'initCalculator'],
   ['container-calc', 'initContainerCalc'],
+  ['contact-bar', 'initContactBar'],
   ['analytics', 'initAnalytics'],
 ];
 

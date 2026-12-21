@@ -490,6 +490,22 @@ html{scrollbar-color:var(--line-2) transparent;scrollbar-width:thin}
 .chip:hover{border-color:var(--ink);background:var(--bg-2)}
 .side__addr{font-size:14.5px;color:var(--muted);padding-top:20px;border-top:1px solid var(--line)}
 
+.field--task{margin-top:20px}
+
+/* ---------- contact bar: messengers always one tap away (js/components/contact-bar.js) ---------- */
+.cbar{position:fixed;z-index:40;right:20px;bottom:20px;display:flex;gap:8px;transition:opacity .25s var(--ease),visibility .25s}
+.cbar.is-off{opacity:0;visibility:hidden}
+.cbar a{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 18px;border-radius:var(--r-sm);background:var(--bg);border:1px solid var(--line-2);color:var(--ink);font-family:var(--f-display);font-weight:600;font-size:15px;box-shadow:var(--sh-2)}
+.cbar svg{width:20px;height:20px;flex:none}
+.cbar a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cbar__req{display:none!important}
+@media (hover:hover){.cbar a:hover{border-color:var(--ink)}}
+@media (max-width:899px){
+  .cbar{left:0;right:0;bottom:0;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+  .cbar a{flex:1 1 0;padding:0 8px;font-size:14.5px;box-shadow:none}
+  .cbar .cbar__req{display:inline-flex!important;background:var(--accent);border-color:var(--accent);color:#fff}
+}
+
 /* ---------- 404 ---------- */
 .nf{min-height:70vh;display:grid;align-content:center;padding:calc(var(--hdr) + 64px) 0 96px}
 .nf .lead{margin-top:20px}

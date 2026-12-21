@@ -26,7 +26,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Container load calculator","url":"https://fbl-logistics.com/en/kalkulyator-kontejnera/","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"FBL Group","url":"https://fbl-logistics.com/"}}</script>
 <link rel="preload" href="../../assets/fonts/geologica-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/golos-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../css/main.css?v=20261130a">
+<link rel="stylesheet" href="../../css/main.css?v=20261221a">
 <link rel="stylesheet" href="../../css/calc.css?v=20261216a">
 <script type="application/ld+json" data-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many cubic metres are in a 20' and a 40' container?","acceptedAnswer":{"@type":"Answer","text":"According to DSV: a 20' holds 33.2 m³, a 40' 67.7 m³ and a 40' high cube 76.4 m³."}},{"@type":"Question","name":"How is a high cube different from a standard 40'?","acceptedAnswer":{"@type":"Answer","text":"It is about 30 cm taller: 2.70 m inside height against 2.39 m. That makes it a good fit for light, bulky cargo."}},{"@type":"Question","name":"Why do fewer boxes fit than the container volume divided by the box volume?","acceptedAnswer":{"@type":"Answer","text":"Boxes cannot be split: gaps remain at the walls and between rows where a whole box no longer fits. The calculator only counts whole boxes."}},{"@type":"Question","name":"What does \"boxes may lie on their side\" mean?","acceptedAnswer":{"@type":"Answer","text":"Without it, each box stands the way its height is given, for example when it is marked \"this side up\". With it, the calculator also tries the other positions and picks the best."}},{"@type":"Question","name":"How much weight can a container take?","acceptedAnswer":{"@type":"Answer","text":"According to DSV: a 20' takes up to 25,000 kg of cargo, a 40' up to 27,600 kg and a 40' high cube up to 28,560 kg. A specific container may differ, so confirm with the carrier."}},{"@type":"Question","name":"Does the calculator show a price?","acceptedAnswer":{"@type":"Answer","text":"No, only the load. Click \"Send the estimate with a request\" and a manager will quote your route."}}]}</script>
 </head>
@@ -176,33 +176,28 @@
       <p class="err" id="err-name" data-err="name" hidden></p>
     </div>
     <div class="field">
-      <label for="f-phone">Phone</label>
+      <label for="f-phone">Phone or WhatsApp</label>
       <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="50" placeholder="Your phone number" required aria-describedby="err-phone">
       <p class="err" id="err-phone" data-err="phone" hidden></p>
     </div>
     <div class="field">
-      <label for="f-email">Email</label>
-      <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="Your email" required aria-describedby="err-email">
+      <label for="f-email">Email, if you prefer</label>
+      <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="Optional" aria-describedby="err-email">
       <p class="err" id="err-email" data-err="email" hidden></p>
-    </div>
-  </div>
-  <div class="fields">
-    <div class="field">
-      <label for="f-company">Company</label>
-      <input id="f-company" name="company" type="text" autocomplete="organization" maxlength="200" placeholder="Optional">
-    </div>
-    <div class="field">
-      <label for="f-country">Country</label>
-      <input id="f-country" name="country" type="text" autocomplete="country-name" maxlength="120" required aria-describedby="err-country">
-      <p class="err" id="err-country" data-err="country" hidden></p>
     </div>
   </div>
   <div class="field hp" aria-hidden="true">
     <label for="f-website">Website</label>
     <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
   </div>
-  <fieldset class="tasks" aria-describedby="err-task">
-    <legend>What do you need</legend>
+  <div class="field field--task">
+    <label for="f-details">What do you need</label>
+    <textarea id="f-details" name="details" rows="4" maxlength="5000" required aria-describedby="err-details hint-details" placeholder="A product link or a few words: what to find, manufacture, buy or ship"></textarea>
+    <p class="err" id="err-details" data-err="details" hidden></p>
+    <p class="hint" id="hint-details">You can send photos and files later in a messenger.</p>
+  </div>
+  <fieldset class="tasks">
+    <legend>You can also mark the service</legend>
     <div class="tasks__list">
       <label><input type="checkbox" name="task" value="Найти товар"><span>Find a product</span></label>
       <label><input type="checkbox" name="task" value="Найти фабрику"><span>Find a factory</span></label>
@@ -212,14 +207,7 @@
       <label><input type="checkbox" name="task" value="Доставить груз"><span>Ship cargo</span></label>
       <label><input type="checkbox" name="task" value="Другое"><span>Other</span></label>
     </div>
-    <p class="err" id="err-task" data-err="task" hidden></p>
   </fieldset>
-  <div class="field">
-    <label for="f-details">Product link / photos / specification or task description</label>
-    <textarea id="f-details" name="details" rows="6" maxlength="5000" required aria-describedby="err-details hint-details" placeholder="Paste a product link or describe your task in detail: what to find, manufacture, buy or ship, quantity, requirements, etc."></textarea>
-    <p class="err" id="err-details" data-err="details" hidden></p>
-    <p class="hint" id="hint-details">You can send a link, photos, a specification or simply describe the task in detail.</p>
-  </div>
   <p class="err form__sum" data-err="summary" role="alert" hidden></p>
   <button class="btn btn--primary btn--lg form__submit" type="submit" disabled>Send request</button>
   <noscript><p class="hint form__nojs">The form needs JavaScript. Message us directly: WhatsApp or Telegram +7 918 308-33-13.</p></noscript>

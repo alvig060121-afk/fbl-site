@@ -26,7 +26,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Проверка поставщика в Китае","serviceType":"Проверка поставщиков и фабрик в Китае","url":"https://fbl-logistics.com/proverka-postavshchika-v-kitae/","provider":{"@type":"Organization","name":"FBL Group","url":"https://fbl-logistics.com/","address":{"@type":"PostalAddress","addressLocality":"Фошань","addressRegion":"Гуандун","addressCountry":"CN"}}}</script>
 <link rel="preload" href="../assets/fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/main.css?v=20261130a">
+<link rel="stylesheet" href="../css/main.css?v=20261221a">
 <script type="application/ld+json" data-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Вы выезжаете на фабрику?","acceptedAnswer":{"@type":"Answer","text":"Да, выезжаем к поставщику и на фабрику."}},{"@type":"Question","name":"Что нужно для проверки?","acceptedAnswer":{"@type":"Answer","text":"Ссылка на поставщика или его контакты, название компании и товар, который вы хотите заказать."}},{"@type":"Question","name":"Торговая компания — это плохо?","acceptedAnswer":{"@type":"Answer","text":"Не обязательно. Но цена и сроки будут другими, поэтому это лучше знать заранее. Разницу разобрали в статье «Байер, посредник или агент в Китае»."}},{"@type":"Question","name":"А если поставщик не подойдёт?","acceptedAnswer":{"@type":"Answer","text":"Найдём другого: поиск поставщика входит в закупку в Китае."}},{"@type":"Question","name":"Проверка поставщика заменяет проверку товара?","acceptedAnswer":{"@type":"Answer","text":"Нет. Надёжная фабрика тоже может ошибиться в партии, поэтому товар проверяют отдельно до отправки."}},{"@type":"Question","name":"Можно заказать только проверку?","acceptedAnswer":{"@type":"Answer","text":"Напишите, какого поставщика нужно проверить, и мы согласуем объём работы."}},{"@type":"Question","name":"Когда лучше выезжать на фабрику?","acceptedAnswer":{"@type":"Answer","text":"Когда покупаете оборудование, заказываете крупную партию или работаете с поставщиком впервые. Например, перед отправкой сублимационной сушилки в Красноярск мы приехали на фабрику и осмотрели машину."}},{"@type":"Question","name":"Достаточно ли статуса на Alibaba?","acceptedAnswer":{"@type":"Answer","text":"Статус на площадке полезен, но не показывает, как сделают именно ваш заказ. Проверьте компанию по реестру и попросите образец."}}]}</script>
 </head>
 <body data-page="supplier">
@@ -260,33 +260,28 @@
       <p class="err" id="err-name" data-err="name" hidden></p>
     </div>
     <div class="field">
-      <label for="f-phone">Телефон</label>
+      <label for="f-phone">Телефон или WhatsApp</label>
       <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="50" placeholder="Ваш номер телефона" required aria-describedby="err-phone">
       <p class="err" id="err-phone" data-err="phone" hidden></p>
     </div>
     <div class="field">
-      <label for="f-email">Email</label>
-      <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="Ваш email" required aria-describedby="err-email">
+      <label for="f-email">Email, если удобнее</label>
+      <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="Необязательно" aria-describedby="err-email">
       <p class="err" id="err-email" data-err="email" hidden></p>
-    </div>
-  </div>
-  <div class="fields">
-    <div class="field">
-      <label for="f-company">Компания</label>
-      <input id="f-company" name="company" type="text" autocomplete="organization" maxlength="200" placeholder="Необязательно">
-    </div>
-    <div class="field">
-      <label for="f-country">Страна</label>
-      <input id="f-country" name="country" type="text" autocomplete="country-name" maxlength="120" required aria-describedby="err-country">
-      <p class="err" id="err-country" data-err="country" hidden></p>
     </div>
   </div>
   <div class="field hp" aria-hidden="true">
     <label for="f-website">Website</label>
     <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
   </div>
-  <fieldset class="tasks" aria-describedby="err-task">
-    <legend>Что нужно сделать</legend>
+  <div class="field field--task">
+    <label for="f-details">Что нужно</label>
+    <textarea id="f-details" name="details" rows="4" maxlength="5000" required aria-describedby="err-details hint-details" placeholder="Ссылка на товар или пара слов: что найти, произвести, купить или доставить"></textarea>
+    <p class="err" id="err-details" data-err="details" hidden></p>
+    <p class="hint" id="hint-details">Фото и файлы можно прислать потом в мессенджер.</p>
+  </div>
+  <fieldset class="tasks">
+    <legend>Можно отметить, что нужно</legend>
     <div class="tasks__list">
       <label><input type="checkbox" name="task" value="Найти товар"><span>Найти товар</span></label>
       <label><input type="checkbox" name="task" value="Найти фабрику"><span>Найти фабрику</span></label>
@@ -296,14 +291,7 @@
       <label><input type="checkbox" name="task" value="Доставить груз"><span>Доставить груз</span></label>
       <label><input type="checkbox" name="task" value="Другое"><span>Другое</span></label>
     </div>
-    <p class="err" id="err-task" data-err="task" hidden></p>
   </fieldset>
-  <div class="field">
-    <label for="f-details">Ссылка на товар / фото / ТЗ или описание задачи</label>
-    <textarea id="f-details" name="details" rows="6" maxlength="5000" required aria-describedby="err-details hint-details" placeholder="Вставьте ссылку на товар или подробно опишите задачу: что нужно найти, произвести, купить или доставить, количество, требования и т.д."></textarea>
-    <p class="err" id="err-details" data-err="details" hidden></p>
-    <p class="hint" id="hint-details">Можно отправить ссылку, фото, ТЗ или просто подробно описать задачу.</p>
-  </div>
   <p class="err form__sum" data-err="summary" role="alert" hidden></p>
   <button class="btn btn--primary btn--lg form__submit" type="submit" disabled>Отправить заявку</button>
   <noscript><p class="hint form__nojs">Форма работает с включённым JavaScript. Напишите нам напрямую: WhatsApp или Telegram +7 918 308-33-13.</p></noscript>

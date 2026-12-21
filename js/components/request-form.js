@@ -1,4 +1,4 @@
-/* Request form: five required fields with a clear message under each, task pre-selection from any
+/* Request form: name, phone and task are required, the rest is optional. Task pre-selection from any
    [data-task-link] or ?task=, and hand-off through the lead service (messenger today, FBL API later). */
 import { $, $$ } from '../core/dom.js';
 import { leads } from '../services/index.js';
@@ -12,24 +12,20 @@ const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 const RULES = pick({
   ru: [
     { key: 'name', label: 'Имя', empty: 'Заполните поле «Имя».' },
-    { key: 'phone', label: 'Телефон', empty: 'Заполните поле «Телефон».',
+    { key: 'phone', label: 'Телефон', empty: 'Укажите телефон, чтобы мы могли ответить.',
       bad: 'Проверьте номер: в нём должно быть не меньше 7 цифр.', ok: phoneOk },
-    { key: 'email', label: 'Email', empty: 'Заполните поле «Email».',
+    { key: 'email', label: 'Email', optional: true,
       bad: 'Проверьте email: он должен быть вида name@example.com.', ok: emailOk },
-    { key: 'country', label: 'Страна', empty: 'Укажите страну.' },
-    { key: 'task', label: 'Что нужно сделать', empty: 'Выберите, что нужно сделать.' },
-    { key: 'details', label: 'Ссылка на товар / фото / ТЗ или описание задачи',
+    { key: 'details', label: 'Что нужно',
       empty: 'Вставьте ссылку на товар или опишите задачу.' },
   ],
   en: [
     { key: 'name', label: 'Name', empty: 'Please enter your name.' },
-    { key: 'phone', label: 'Phone', empty: 'Please enter your phone number.',
+    { key: 'phone', label: 'Phone', empty: 'Please enter a phone number so we can reply.',
       bad: 'Please check the number: it should have at least 7 digits.', ok: phoneOk },
-    { key: 'email', label: 'Email', empty: 'Please enter your email.',
+    { key: 'email', label: 'Email', optional: true,
       bad: 'Please check the email: it should look like name@example.com.', ok: emailOk },
-    { key: 'country', label: 'Country', empty: 'Please enter your country.' },
-    { key: 'task', label: 'What do you need', empty: 'Please choose what you need.' },
-    { key: 'details', label: 'Product link / photos / specification or task description',
+    { key: 'details', label: 'What do you need',
       empty: 'Please paste a product link or describe your task.' },
   ],
 });
@@ -81,13 +77,12 @@ export function initRequestForm() {
   // the visible labels go into the messenger text, so a visitor sends what they read.
   const selectedTasks = () => taskInputs.filter(t => t.checked).map(t => t.value);
   const selectedTaskLabels = () => taskInputs.filter(t => t.checked).map(t => t.closest('label').textContent.trim());
-  const value = k => k === 'task' ? selectedTasks() : field(k).value.trim();
+  const value = k => field(k).value.trim();
 
   const setError = (k, text) => {
     const box = err(k);
     box.textContent = text || '';
     box.hidden = !text;
-    if (k === 'task') return;
     field(k).closest('.field').classList.toggle('is-bad', !!text);
     if (text) field(k).setAttribute('aria-invalid', 'true'); else field(k).removeAttribute('aria-invalid');
   };
@@ -116,7 +111,7 @@ export function initRequestForm() {
   const pickTask = task => {
     // Adds to the selection rather than replacing it: several tasks can be picked now.
     const r = task && taskInputs.find(x => x.value === task);
-    if (r) { r.checked = true; clearError('task'); }
+    if (r) r.checked = true;
   };
 
   $('.form__submit', form).disabled = false;   // disabled in the markup until this script runs
@@ -127,8 +122,7 @@ export function initRequestForm() {
     if (form.hidden) showForm();
     pickTask(a.dataset.taskLink);
   }));
-  taskInputs.forEach(t => t.addEventListener('change', () => clearError('task')));
-  ['name', 'phone', 'email', 'country', 'details'].forEach(k => field(k).addEventListener('input', () => clearError(k)));
+  ['name', 'phone', 'email', 'details'].forEach(k => field(k).addEventListener('input', () => clearError(k)));
 
   let message = '';
   let telegramUrl = '';
@@ -137,15 +131,15 @@ export function initRequestForm() {
     problems.clear();
     RULES.forEach(rule => {
       const v = value(rule.key);
-      const empty = Array.isArray(v) ? v.length === 0 : !v;
-      const kind = empty ? 'empty' : rule.ok && !rule.ok(v) ? 'bad' : '';
+      const empty = !v;
+      const kind = empty ? (rule.optional ? '' : 'empty') : rule.ok && !rule.ok(v) ? 'bad' : '';
       setError(rule.key, kind && rule[kind]);
       if (kind) problems.set(rule.key, kind);
     });
     renderSummary();
     if (problems.size) {
       const first = problems.keys().next().value;
-      (first === 'task' ? taskInputs[0] : field(first)).focus();
+      field(first).focus();
       return;
     }
     // Analytics counts a request only once the form has passed validation.
@@ -154,13 +148,11 @@ export function initRequestForm() {
     const submit = $('.form__submit', form);
     submit.disabled = true;
     const result = await leads.submit({
-      tasks: value('task'),
+      tasks: selectedTasks(),
       taskLabels: selectedTaskLabels(),
       name: value('name'),
       phone: value('phone'),
       email: value('email'),
-      company: value('company'),
-      country: value('country'),
       details: value('details'),
       sessionId: getSessionId(),
       website: field('website').value,

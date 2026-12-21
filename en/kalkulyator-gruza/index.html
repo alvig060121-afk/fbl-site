@@ -26,7 +26,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Cargo volume and weight calculator","url":"https://fbl-logistics.com/en/kalkulyator-gruza/","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"FBL Group","url":"https://fbl-logistics.com/"}}</script>
 <link rel="preload" href="../../assets/fonts/geologica-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/golos-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../css/main.css?v=20261130a">
+<link rel="stylesheet" href="../../css/main.css?v=20261221a">
 <link rel="stylesheet" href="../../css/calc.css?v=20261126a">
 <script type="application/ld+json" data-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is volumetric weight?","acceptedAnswer":{"@type":"Answer","text":"The weight a carrier works out from the size of the cargo. Large, light cargo takes up a lot of space, so it is charged on its volume converted into kilograms."}},{"@type":"Question","name":"Which weight do I pay for by air?","acceptedAnswer":{"@type":"Answer","text":"The higher of the two: actual or volumetric. In the calculator it is the line “Air: chargeable weight”."}},{"@type":"Question","name":"Why is the express result different?","acceptedAnswer":{"@type":"Answer","text":"Express couriers usually divide by 5000 instead of 6000, so their volumetric weight is higher."}},{"@type":"Question","name":"What does W/M mean for sea freight?","acceptedAnswer":{"@type":"Answer","text":"Weight or Measurement: LCL cargo is charged on volume in cubic metres or weight in tonnes, whichever is higher."}},{"@type":"Question","name":"Does the calculator show a price?","acceptedAnswer":{"@type":"Answer","text":"No, only cargo figures. Press “Send this estimate with a request” and a manager will quote your route."}},{"@type":"Question","name":"Where do I get carton sizes?","acceptedAnswer":{"@type":"Answer","text":"Ask your supplier for the packing list: it usually gives carton sizes, gross weight and the number of packages."}}]}</script>
 </head>
@@ -188,33 +188,28 @@
       <p class="err" id="err-name" data-err="name" hidden></p>
     </div>
     <div class="field">
-      <label for="f-phone">Phone</label>
+      <label for="f-phone">Phone or WhatsApp</label>
       <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="50" placeholder="Your phone number" required aria-describedby="err-phone">
       <p class="err" id="err-phone" data-err="phone" hidden></p>
     </div>
     <div class="field">
-      <label for="f-email">Email</label>
-      <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="Your email" required aria-describedby="err-email">
+      <label for="f-email">Email, if you prefer</label>
+      <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="Optional" aria-describedby="err-email">
       <p class="err" id="err-email" data-err="email" hidden></p>
-    </div>
-  </div>
-  <div class="fields">
-    <div class="field">
-      <label for="f-company">Company</label>
-      <input id="f-company" name="company" type="text" autocomplete="organization" maxlength="200" placeholder="Optional">
-    </div>
-    <div class="field">
-      <label for="f-country">Country</label>
-      <input id="f-country" name="country" type="text" autocomplete="country-name" maxlength="120" required aria-describedby="err-country">
-      <p class="err" id="err-country" data-err="country" hidden></p>
     </div>
   </div>
   <div class="field hp" aria-hidden="true">
     <label for="f-website">Website</label>
     <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
   </div>
-  <fieldset class="tasks" aria-describedby="err-task">
-    <legend>What do you need</legend>
+  <div class="field field--task">
+    <label for="f-details">What do you need</label>
+    <textarea id="f-details" name="details" rows="4" maxlength="5000" required aria-describedby="err-details hint-details" placeholder="A product link or a few words: what to find, manufacture, buy or ship"></textarea>
+    <p class="err" id="err-details" data-err="details" hidden></p>
+    <p class="hint" id="hint-details">You can send photos and files later in a messenger.</p>
+  </div>
+  <fieldset class="tasks">
+    <legend>You can also mark the service</legend>
     <div class="tasks__list">
       <label><input type="checkbox" name="task" value="Найти товар"><span>Find a product</span></label>
       <label><input type="checkbox" name="task" value="Найти фабрику"><span>Find a factory</span></label>
@@ -224,14 +219,7 @@
       <label><input type="checkbox" name="task" value="Доставить груз"><span>Ship cargo</span></label>
       <label><input type="checkbox" name="task" value="Другое"><span>Other</span></label>
     </div>
-    <p class="err" id="err-task" data-err="task" hidden></p>
   </fieldset>
-  <div class="field">
-    <label for="f-details">Product link / photos / specification or task description</label>
-    <textarea id="f-details" name="details" rows="6" maxlength="5000" required aria-describedby="err-details hint-details" placeholder="Paste a product link or describe your task in detail: what to find, manufacture, buy or ship, quantity, requirements, etc."></textarea>
-    <p class="err" id="err-details" data-err="details" hidden></p>
-    <p class="hint" id="hint-details">You can send a link, photos, a specification or simply describe the task in detail.</p>
-  </div>
   <p class="err form__sum" data-err="summary" role="alert" hidden></p>
   <button class="btn btn--primary btn--lg form__submit" type="submit" disabled>Send request</button>
   <noscript><p class="hint form__nojs">The form needs JavaScript. Message us directly: WhatsApp or Telegram +7 918 308-33-13.</p></noscript>

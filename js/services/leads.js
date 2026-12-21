@@ -17,13 +17,18 @@ export function leadMessage(lead, lang = LANG) {
     t.title,
     `${t.name}: ${lead.name}`,
     `${t.phone}: ${lead.phone}`,
-    `${t.email}: ${lead.email}`,
+    lead.email ? `${t.email}: ${lead.email}` : null,
     lead.company ? `${t.company}: ${lead.company}` : null,
     lead.country ? `${t.country}: ${lead.country}` : null,
-    `${t.tasks}: ${list.join(', ')}`,
+    list.length ? `${t.tasks}: ${list.join(', ')}` : null,
     `${t.details}:\n${lead.details}`,
   ].filter(Boolean).join('\n');
 }
+
+// The CRM intake refuses a request without an email. A visitor who left only a phone gets a unique
+// stand-in on the reserved .invalid domain: no mail can go there and no two clients share it.
+const crmEmail = lead => lead.email || `no-email-${lead.requestId ?? Date.now()}@site.invalid`;
+const FALLBACK_TASK = 'Другое';   // same value as the last checkbox of the form
 
 export function createLeadService({ transport, channel, contacts }) {
   const handoff = (lead, errorReason) => {
@@ -51,9 +56,9 @@ export function createLeadService({ transport, channel, contacts }) {
       console.info('[leads] CRM API REQUEST SENT', transport.kind);
       try {
         const res = await transport.post('/leads', {
-          name: lead.name, phone: lead.phone, email: lead.email,
+          name: lead.name, phone: lead.phone, email: crmEmail(lead),
           company: lead.company || undefined, country: lead.country || undefined,
-          tasks: lead.tasks, taskLabels: lead.taskLabels, details: lead.details,
+          tasks: lead.tasks?.length ? lead.tasks : [FALLBACK_TASK], taskLabels: lead.taskLabels, details: lead.details,
           requestId: lead.requestId,
           source: location.pathname, sessionId: lead.sessionId ?? undefined,
           website: lead.website || undefined, // honeypot: empty for real visitors

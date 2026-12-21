@@ -26,7 +26,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Калькулятор загрузки контейнера","url":"https://fbl-logistics.com/kalkulyator-kontejnera/","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"ru","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"FBL Group","url":"https://fbl-logistics.com/"}}</script>
 <link rel="preload" href="../assets/fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/main.css?v=20261130a">
+<link rel="stylesheet" href="../css/main.css?v=20261221a">
 <link rel="stylesheet" href="../css/calc.css?v=20261216a">
 <script type="application/ld+json" data-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Сколько кубов в 20- и 40-футовом контейнере?","acceptedAnswer":{"@type":"Answer","text":"По данным DSV: 20-футовый - 33,2 м³, 40-футовый - 67,7 м³, 40-футовый High Cube - 76,4 м³."}},{"@type":"Question","name":"Чем High Cube отличается от обычного 40-футового контейнера?","acceptedAnswer":{"@type":"Answer","text":"Он выше примерно на 30 см: внутренняя высота 2,70 м против 2,39 м. Поэтому он подходит для лёгкого и объёмного груза."}},{"@type":"Question","name":"Почему коробок помещается меньше, чем объём контейнера, делённый на объём коробки?","acceptedAnswer":{"@type":"Answer","text":"Коробки не делятся на части: у стенок и между рядами остаются промежутки, куда целая коробка уже не встаёт. Калькулятор считает только целые коробки."}},{"@type":"Question","name":"Что значит «коробки можно класть на бок»?","acceptedAnswer":{"@type":"Answer","text":"Без этой отметки коробка стоит так, как указана высота, например если на ней знак «Верх». С отметкой калькулятор пробует и другие положения и выбирает лучшее."}},{"@type":"Question","name":"Сколько веса можно загрузить в контейнер?","acceptedAnswer":{"@type":"Answer","text":"По данным DSV: 20-футовый - до 25 000 кг груза, 40-футовый - до 27 600 кг, 40-футовый High Cube - до 28 560 кг. У конкретного контейнера цифры могут отличаться, их уточняют у перевозчика."}},{"@type":"Question","name":"Калькулятор покажет цену?","acceptedAnswer":{"@type":"Answer","text":"Нет, только загрузку. Нажмите «Отправить расчёт в заявку», и менеджер рассчитает стоимость под ваш маршрут."}}]}</script>
 </head>
@@ -175,33 +175,28 @@
       <p class="err" id="err-name" data-err="name" hidden></p>
     </div>
     <div class="field">
-      <label for="f-phone">Телефон</label>
+      <label for="f-phone">Телефон или WhatsApp</label>
       <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="50" placeholder="Ваш номер телефона" required aria-describedby="err-phone">
       <p class="err" id="err-phone" data-err="phone" hidden></p>
     </div>
     <div class="field">
-      <label for="f-email">Email</label>
-      <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="Ваш email" required aria-describedby="err-email">
+      <label for="f-email">Email, если удобнее</label>
+      <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="Необязательно" aria-describedby="err-email">
       <p class="err" id="err-email" data-err="email" hidden></p>
-    </div>
-  </div>
-  <div class="fields">
-    <div class="field">
-      <label for="f-company">Компания</label>
-      <input id="f-company" name="company" type="text" autocomplete="organization" maxlength="200" placeholder="Необязательно">
-    </div>
-    <div class="field">
-      <label for="f-country">Страна</label>
-      <input id="f-country" name="country" type="text" autocomplete="country-name" maxlength="120" required aria-describedby="err-country">
-      <p class="err" id="err-country" data-err="country" hidden></p>
     </div>
   </div>
   <div class="field hp" aria-hidden="true">
     <label for="f-website">Website</label>
     <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
   </div>
-  <fieldset class="tasks" aria-describedby="err-task">
-    <legend>Что нужно сделать</legend>
+  <div class="field field--task">
+    <label for="f-details">Что нужно</label>
+    <textarea id="f-details" name="details" rows="4" maxlength="5000" required aria-describedby="err-details hint-details" placeholder="Ссылка на товар или пара слов: что найти, произвести, купить или доставить"></textarea>
+    <p class="err" id="err-details" data-err="details" hidden></p>
+    <p class="hint" id="hint-details">Фото и файлы можно прислать потом в мессенджер.</p>
+  </div>
+  <fieldset class="tasks">
+    <legend>Можно отметить, что нужно</legend>
     <div class="tasks__list">
       <label><input type="checkbox" name="task" value="Найти товар"><span>Найти товар</span></label>
       <label><input type="checkbox" name="task" value="Найти фабрику"><span>Найти фабрику</span></label>
@@ -211,14 +206,7 @@
       <label><input type="checkbox" name="task" value="Доставить груз"><span>Доставить груз</span></label>
       <label><input type="checkbox" name="task" value="Другое"><span>Другое</span></label>
     </div>
-    <p class="err" id="err-task" data-err="task" hidden></p>
   </fieldset>
-  <div class="field">
-    <label for="f-details">Ссылка на товар / фото / ТЗ или описание задачи</label>
-    <textarea id="f-details" name="details" rows="6" maxlength="5000" required aria-describedby="err-details hint-details" placeholder="Вставьте ссылку на товар или подробно опишите задачу: что нужно найти, произвести, купить или доставить, количество, требования и т.д."></textarea>
-    <p class="err" id="err-details" data-err="details" hidden></p>
-    <p class="hint" id="hint-details">Можно отправить ссылку, фото, ТЗ или просто подробно описать задачу.</p>
-  </div>
   <p class="err form__sum" data-err="summary" role="alert" hidden></p>
   <button class="btn btn--primary btn--lg form__submit" type="submit" disabled>Отправить заявку</button>
   <noscript><p class="hint form__nojs">Форма работает с включённым JavaScript. Напишите нам напрямую: WhatsApp или Telegram +7 918 308-33-13.</p></noscript>

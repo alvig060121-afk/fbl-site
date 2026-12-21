@@ -25,7 +25,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FBL Group","item":"https://fbl-logistics.com/en/"},{"@type":"ListItem","position":2,"name":"Catalogs","item":"https://fbl-logistics.com/en/catalogs/"},{"@type":"ListItem","position":3,"name":"Furniture","item":"https://fbl-logistics.com/en/catalogs/furniture/"},{"@type":"ListItem","position":4,"name":"Dining tables and chairs","item":"https://fbl-logistics.com/en/catalogs/furniture/dining-tables-and-chairs/"}]}</script>
 <link rel="preload" href="../../../../assets/fonts/geologica-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../../../assets/fonts/golos-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../../css/main.css?v=20261130a">
+<link rel="stylesheet" href="../../../../css/main.css?v=20261221a">
 <link rel="stylesheet" href="../../../../css/products.css?v=20261221h">
 <script type="application/ld+json" data-schema="faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can the size and material be changed?","acceptedAnswer":{"@type":"Answer","text":"Yes, the size, materials and colour can be adapted to your project. The photos show factory samples."}},{"@type":"Question","name":"What is the minimum order?","acceptedAnswer":{"@type":"Answer","text":"The manufacturer sets it. Send the codes and quantities and we will confirm the terms for your models."}},{"@type":"Question","name":"Can I combine furniture and lighting in one order?","acceptedAnswer":{"@type":"Answer","text":"Yes. We receive goods from different suppliers at the FBL warehouse in China and ship them together. See also the lighting catalogs."}},{"@type":"Question","name":"Do you check the furniture before shipping?","acceptedAnswer":{"@type":"Answer","text":"Yes: quantity, completeness, sizes and appearance, with photos and video. See quality inspection in China."}},{"@type":"Question","name":"How do I estimate shipping?","acceptedAnswer":{"@type":"Answer","text":"Furniture is bulky, so cubic metres matter as well as kilograms. Use the cargo calculator for a first estimate, and we will choose the route together: shipping from China."}},{"@type":"Question","name":"Can’t find the model you need?","acceptedAnswer":{"@type":"Answer","text":"Send a photo or a link. Our office is in Foshan, and we will look for a similar one at local factories: sourcing in China."}}]}</script>
 </head>
@@ -233,33 +233,28 @@
       <p class="err" id="err-name" data-err="name" hidden></p>
     </div>
     <div class="field">
-      <label for="f-phone">Phone</label>
+      <label for="f-phone">Phone or WhatsApp</label>
       <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="50" placeholder="Your phone number" required aria-describedby="err-phone">
       <p class="err" id="err-phone" data-err="phone" hidden></p>
     </div>
     <div class="field">
-      <label for="f-email">Email</label>
-      <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="Your email" required aria-describedby="err-email">
+      <label for="f-email">Email, if you prefer</label>
+      <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="Optional" aria-describedby="err-email">
       <p class="err" id="err-email" data-err="email" hidden></p>
-    </div>
-  </div>
-  <div class="fields">
-    <div class="field">
-      <label for="f-company">Company</label>
-      <input id="f-company" name="company" type="text" autocomplete="organization" maxlength="200" placeholder="Optional">
-    </div>
-    <div class="field">
-      <label for="f-country">Country</label>
-      <input id="f-country" name="country" type="text" autocomplete="country-name" maxlength="120" required aria-describedby="err-country">
-      <p class="err" id="err-country" data-err="country" hidden></p>
     </div>
   </div>
   <div class="field hp" aria-hidden="true">
     <label for="f-website">Website</label>
     <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
   </div>
-  <fieldset class="tasks" aria-describedby="err-task">
-    <legend>What do you need</legend>
+  <div class="field field--task">
+    <label for="f-details">What do you need</label>
+    <textarea id="f-details" name="details" rows="4" maxlength="5000" required aria-describedby="err-details hint-details" placeholder="A product link or a few words: what to find, manufacture, buy or ship"></textarea>
+    <p class="err" id="err-details" data-err="details" hidden></p>
+    <p class="hint" id="hint-details">You can send photos and files later in a messenger.</p>
+  </div>
+  <fieldset class="tasks">
+    <legend>You can also mark the service</legend>
     <div class="tasks__list">
       <label><input type="checkbox" name="task" value="Найти товар"><span>Find a product</span></label>
       <label><input type="checkbox" name="task" value="Найти фабрику"><span>Find a factory</span></label>
@@ -269,14 +264,7 @@
       <label><input type="checkbox" name="task" value="Доставить груз"><span>Ship cargo</span></label>
       <label><input type="checkbox" name="task" value="Другое"><span>Other</span></label>
     </div>
-    <p class="err" id="err-task" data-err="task" hidden></p>
   </fieldset>
-  <div class="field">
-    <label for="f-details">Product link / photos / specification or task description</label>
-    <textarea id="f-details" name="details" rows="6" maxlength="5000" required aria-describedby="err-details hint-details" placeholder="Paste a product link or describe your task in detail: what to find, manufacture, buy or ship, quantity, requirements, etc."></textarea>
-    <p class="err" id="err-details" data-err="details" hidden></p>
-    <p class="hint" id="hint-details">You can send a link, photos, a specification or simply describe the task in detail.</p>
-  </div>
   <p class="err form__sum" data-err="summary" role="alert" hidden></p>
   <button class="btn btn--primary btn--lg form__submit" type="submit" disabled>Send request</button>
   <noscript><p class="hint form__nojs">The form needs JavaScript. Message us directly: WhatsApp or Telegram +7 918 308-33-13.</p></noscript>

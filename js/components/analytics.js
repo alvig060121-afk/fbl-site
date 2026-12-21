@@ -19,11 +19,11 @@ import { config } from '../config.js';
 const TAG_URL = 'https://mc.yandex.ru/metrika/tag.js';
 const CONSENT_KEY = 'fbl-analytics-consent';   // 'yes' (notice seen) | 'no' (switched off)
 const TEXT = {
-  ru: { on: 'Мы используем cookies и Яндекс Метрику, чтобы понимать, как посетители пользуются сайтом. Если вы против, нажмите «Отключить».',
+  ru: { on: 'Сайт использует cookies и Яндекс Метрику для статистики.',
         off: 'Яндекс Метрика на этом сайте для вас отключена. Её можно снова включить.',
         more: 'Политика конфиденциальности', ok: 'Понятно', disable: 'Отключить',
         enable: 'Включить', keepOff: 'Оставить выключенной', href: '/privacy/' },
-  en: { on: 'We use cookies and Yandex Metrica to understand how visitors use the site. If you object, click “Turn off”.',
+  en: { on: 'This site uses cookies and Yandex Metrica for statistics.',
         off: 'Yandex Metrica is turned off for you on this site. You can turn it back on.',
         more: 'Privacy policy', ok: 'OK', disable: 'Turn off',
         enable: 'Turn on', keepOff: 'Keep it off', href: '/en/privacy/' },
@@ -32,6 +32,7 @@ const STYLE = `.cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:6
 .cookie p{margin:0 0 12px}.cookie a{color:#fff;text-decoration:underline}
 .cookie__btns{display:flex;gap:10px;flex-wrap:wrap}.cookie button{font:inherit;font-weight:600;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;cursor:pointer}
 .cookie button[data-yes]{background:#2F6BE8;border-color:#2F6BE8}
+@media (max-width:1199px){.cookie{left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));padding:12px 14px;font-size:13.5px;line-height:1.4}.cookie p{margin:0 0 8px}.cookie button{padding:7px 14px}}
 .ftr__cookie{margin-left:12px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}`;
 
 function readConsent() {
