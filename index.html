@@ -117,13 +117,13 @@
       <div class="track__top">
         <div>
           <h2 class="h2 h2--sm" id="track-title">Отследить груз</h2>
-          <p class="track__sub">Введите номер груза, чтобы узнать актуальный статус доставки</p>
+          <p class="track__sub">Введите номер груза, и менеджер подскажет, где он сейчас</p>
         </div>
         <form class="track__form" data-track-form novalidate>
           <div class="track__row">
             <label class="sr-only" for="track-no">Номер груза</label>
             <input class="track__input" id="track-no" name="number" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="Введите номер груза" aria-describedby="track-err track-demo">
-            <button class="btn btn--primary btn--lg track__btn" type="submit">Отследить</button>
+            <button class="btn btn--primary btn--lg track__btn" type="submit">Узнать статус</button>
           </div>
           <p class="err" id="track-err" data-track-err hidden></p>
           <p class="track__demo" id="track-demo" data-track-demo hidden></p>

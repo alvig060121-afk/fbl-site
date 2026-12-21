@@ -115,13 +115,13 @@
       <div class="track__top">
         <div>
           <h2 class="h2 h2--sm" id="track-title">Track a shipment</h2>
-          <p class="track__sub">Enter your shipment number to see its current delivery status</p>
+          <p class="track__sub">Enter your shipment number and a manager will tell you where it is</p>
         </div>
         <form class="track__form" data-track-form novalidate>
           <div class="track__row">
             <label class="sr-only" for="track-no">Shipment number</label>
             <input class="track__input" id="track-no" name="number" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="Enter shipment number" aria-describedby="track-err track-demo">
-            <button class="btn btn--primary btn--lg track__btn" type="submit">Track</button>
+            <button class="btn btn--primary btn--lg track__btn" type="submit">Get status</button>
           </div>
           <p class="err" id="track-err" data-track-err hidden></p>
           <p class="track__demo" id="track-demo" data-track-demo hidden></p>

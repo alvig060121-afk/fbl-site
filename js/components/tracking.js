@@ -17,6 +17,9 @@ const T = pick({
     notFoundText: n => `Номера ${n} нет в системе. Проверьте номер или напишите менеджеру — уточним статус вручную.`,
     down: 'Сервис отслеживания временно недоступен',
     downText: 'Попробуйте ещё раз через несколько минут или узнайте статус у менеджера.', retry: 'Повторить',
+    manual: n => `Статус груза ${n} подскажет менеджер`,
+    manualText: 'Выберите мессенджер. Номер уже вписан в сообщение, останется его отправить.',
+    ask: n => `Здравствуйте! Подскажите, пожалуйста, статус груза ${n}.`,
     demo: 'Сейчас отслеживание работает на демонстрационных данных. Попробуйте номер ',
   },
   en: {
@@ -28,6 +31,9 @@ const T = pick({
     notFoundText: n => `Number ${n} is not in our system. Check the number or message a manager — we will confirm the status manually.`,
     down: 'Tracking is temporarily unavailable',
     downText: 'Please try again in a few minutes or ask a manager for the status.', retry: 'Try again',
+    manual: n => `A manager will tell you the status of ${n}`,
+    manualText: 'Choose a messenger. Your number is already in the message, you only need to send it.',
+    ask: n => `Hello! Could you please tell me the status of shipment ${n}?`,
     demo: 'Tracking currently runs on demo data. Try number ',
   },
 });
@@ -41,6 +47,26 @@ const DEMO_EXAMPLES = ['FBL-DEMO-1001', 'FBL-DEMO-1002', 'FBL-DEMO-1003'];
 const managerLink = () => h('a', {
   class: 'chip', href: `https://wa.me/${config.contacts.whatsapp}`, target: '_blank', rel: 'noopener',
 }, icon('i-wa'), T.manager);
+
+// The published site has no shipment data until the CRM is connected (config.api.mode 'http').
+// Until then a number goes to a manager: "not found" would be untrue for a real shipment.
+const isManual = isMockApi && !config.tracking.showDemoHint;
+
+function manualView(number) {
+  const text = encodeURIComponent(T.ask(number));
+  const link = (href, id, label) => h('a', {
+    class: 'btn btn--primary', style: 'flex:1 1 150px;max-width:260px', href: `${href}?text=${text}`, target: '_blank', rel: 'noopener',
+  }, icon(id), label);
+  return noticeView({
+    tone: 'manual',
+    title: T.manual(number),
+    text: T.manualText,
+    actions: [
+      link(`https://wa.me/${config.contacts.whatsapp}`, 'i-wa', 'WhatsApp'),
+      link(config.contacts.telegram, 'i-tg', 'Telegram'),
+    ],
+  });
+}
 
 function loadingView() {
   return h('div', { class: 'ship ship--loading', 'aria-busy': 'true' },
@@ -125,6 +151,11 @@ export function initTracking() {
       input.focus();
       return;
     }
+    if (isManual) {
+      setFieldError('');
+      render(manualView(number));
+      return;
+    }
     ctrl = new AbortController();
     const { signal } = ctrl;
     setFieldError('');
@@ -165,6 +196,13 @@ export function initTracking() {
 
   form.addEventListener('submit', e => { e.preventDefault(); if (!busy) run(); });
   input.addEventListener('input', () => { if (!fieldErr.hidden) setFieldError(''); });
+
+  // On a slow connection the form can be sent before this script loads: the page then reopens with ?number=.
+  const early = new URLSearchParams(location.search).get('number');
+  if (early) {
+    input.value = early;
+    run();
+  }
 
   const demo = $('[data-track-demo]', root);
   if (demo && isMockApi && config.tracking.showDemoHint) {
