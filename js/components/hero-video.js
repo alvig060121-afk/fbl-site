@@ -11,7 +11,9 @@ export function initHeroVideo() {
   const chapters = $$('[data-chapters] li', hero);
 
   let onScreen = true;
-  video.src = video.dataset.src;
+  // Phones get the lighter file: same footage, about 1 MB instead of 2.5 MB.
+  const isPhone = window.matchMedia('(max-width: 760px)').matches;
+  video.src = (isPhone && video.dataset.srcSmall) || video.dataset.src;
   video.load();
   // Browsers refuse or pause playback in hidden tabs; try again when the page is seen or touched.
   const tryPlay = () => { if (!onScreen) return; const p = video.play(); if (p && p.catch) p.catch(() => {}); };

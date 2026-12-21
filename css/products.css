@@ -55,3 +55,14 @@
 .case-list{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media (max-width:1000px){.case-list{grid-template-columns:repeat(2,minmax(0,1fr))}.case-list li:first-child:nth-last-child(odd){grid-column:1/-1}}
 @media (max-width:760px){.case-figs--pit{grid-template-columns:minmax(0,1fr)}}
+
+/* Furniture and kitchens (tools/furniture_pages.py): wider cards, 3:2 photos, long spec names */
+.prods--wide{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.prods--wide .prod__ph{aspect-ratio:3/2;padding:0;background:#fff}
+.prods--wide .prod__ph img{object-fit:cover}
+.prods--wide .prod__d div{grid-template-columns:minmax(0,.9fr) minmax(0,1fr)}
+@media(max-width:640px){
+  .prods--wide{grid-template-columns:minmax(0,1fr)}
+  .prods--wide.prods--tight{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .prods--tight .prod__d div{grid-template-columns:minmax(0,1fr)}
+}
