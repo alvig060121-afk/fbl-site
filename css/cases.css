@@ -1,0 +1,129 @@
+/* Client cases: story pages and the two index pages. Photos lead and are never cropped inside a
+   story; only covers and the hero crop to their frame. Built by tools/case_pages.py. */
+
+/* hero: text on night, photo bleeding to the right edge */
+.chero{position:relative;background:var(--night);color:#fff;overflow:hidden}
+.chero__in{display:flex;align-items:center;min-height:min(900px,100svh);padding-top:calc(var(--hdr) + 40px);padding-bottom:clamp(40px,5vw,72px)}
+.chero__text{width:calc(50% - clamp(20px,3vw,48px))}
+.chero__pic{position:absolute;inset:0 0 0 50%}
+.chero__pic img{width:100%;height:100%;object-fit:cover}
+.chero__pic img[src*="pit-ride"],.casec__pic img[src*="pit-ride"]{object-position:50% 0}
+.chero__pic::after{content:"";position:absolute;inset:0 0 auto;height:160px;background:linear-gradient(rgba(7,12,26,.78),rgba(7,12,26,0))}
+.chero .h1{color:#fff;font-size:clamp(34px,4vw,64px);line-height:1.06}
+.chero .lead{color:#C6CEE0;margin-top:clamp(18px,2vw,28px)}
+.chero .crumbs{color:#9BA7C0;margin-bottom:24px}
+.chero .crumbs a{color:#C6CEE0}
+.chero .crumbs [aria-current]{color:#fff}
+.chero__facts{display:flex;flex-wrap:wrap;gap:20px clamp(28px,3.4vw,56px);margin-top:clamp(32px,4vw,56px)}
+.chero__facts div{display:flex;flex-direction:column;gap:4px}
+.chero__facts dt{font-size:15px;color:#9BA7C0}
+.chero__facts dd{font-family:var(--f-display);font-weight:600;font-size:clamp(20px,1.7vw,27px);line-height:1.2;letter-spacing:-.02em}
+
+/* scenes */
+.cs__in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px clamp(40px,6vw,104px);align-items:center}
+.cs--flip .cs__text{order:2}
+.cs--flip .cs__in{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.cs__text p{margin-top:16px;font-size:clamp(17px,1.3vw,20px);line-height:1.55;max-width:44ch;text-wrap:pretty}
+.cs__text .h2+p{margin-top:22px}
+.cph img,.cph video{width:100%;height:auto;border-radius:var(--r-lg)}
+.cph figcaption{margin-top:12px;font-size:15px;line-height:1.45;color:var(--muted)}
+
+/* wide scenes: heading and text side by side, media under them */
+.cs--row .cs__in,.cs--compare .cs__in,.cs--route .cs__in{grid-template-columns:minmax(0,1fr)}
+.cs--row .cs__text,.cs--compare .cs__text,.cs--route .cs__text{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px clamp(40px,6vw,104px);align-items:end}
+.cs--row .cs__text p,.cs--compare .cs__text p,.cs--route .cs__text p{margin-top:0}
+/* photos of different shape share one height because each takes width in proportion to its ratio */
+.crow{display:flex;gap:var(--gap);max-width:1320px}
+.crow .cph{flex:var(--ar) 1 0;min-width:0}
+.cmps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(28px,3vw,48px)}
+.cmp{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cmp img{aspect-ratio:4/5;object-fit:cover}
+.cmp__arrow{position:absolute;left:50%;top:calc((100% - 34px)/2);width:48px;height:48px;padding:12px;translate:-50% -50%;border-radius:50%;background:var(--accent);color:#fff;box-shadow:0 6px 18px -6px rgba(14,27,61,.5)}
+
+/* portrait media keeps a sane height on wide screens */
+.cs--photo .cph{max-width:min(100%,calc(74vh*var(--ar) + 60px));min-width:min(100%,420px)}
+.cs--photo:not(.cs--flip) .cph,.cs--video .cph,.cs--chat:not(.cs--flip) .cchat{margin-left:auto}
+.cs--video .cph--video{max-width:400px;margin-inline:auto}
+
+/* real chat screenshots */
+.cchat{max-width:640px}
+.cchat--tall{max-width:440px;margin-inline:auto}
+.chero__cta{margin-top:clamp(28px,3vw,44px)}
+.cchat__shot{overflow:hidden;border-radius:var(--r-lg);box-shadow:var(--sh-2),0 0 0 1px var(--line)}
+.cchat__shot img{width:100%;height:auto}
+.cchat figcaption{margin-top:16px;font-size:15px;color:var(--muted)}
+.cchat__tr{margin:0 0 8px;font-family:var(--f-display);font-weight:500;font-size:19px;line-height:1.4;color:var(--ink)}
+
+/* route of one lot */
+.croute{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
+.croute li{position:relative;padding:40px 24px 0 0}
+.croute li::before{content:"";position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--accent);z-index:1}
+.croute li:not(:last-child)::after{content:"";position:absolute;left:0;right:0;top:8px;height:2px;background:var(--accent)}
+.croute b{display:block;font-family:var(--f-display);font-weight:600;font-size:clamp(26px,3vw,44px);line-height:1.1;letter-spacing:-.03em;color:var(--ink)}
+.croute span{display:block;margin-top:8px;font-size:17px;color:var(--text)}
+
+/* what to prepare */
+.ctips{border-top:1px solid var(--line)}
+.ctips .what__points{display:block;margin-top:0}
+.ctips .what__points li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:6px 32px;padding:18px 0;border-top:0;border-bottom:1px solid var(--line)}
+.ctips .what__points li:first-child{padding-top:0}
+.ctips .what__points p{margin:0;font-size:17px}
+.ctips__more{margin-top:24px;font-size:17px}
+
+/* cards */
+.casecs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,4.5vw,72px) clamp(20px,2.4vw,36px);margin-top:clamp(40px,4.5vw,72px)}
+.casecs--4{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:0}
+.casec{display:block}
+.casec__pic{display:block;overflow:hidden;border-radius:var(--r-lg);aspect-ratio:4/3;background:var(--bg-3)}
+.casec__pic img{width:100%;height:100%;object-fit:cover;transition:scale .7s var(--ease)}
+.casec:hover .casec__pic img{scale:1.03}
+.casec__body{display:block;padding-top:22px}
+.casec h2,.casec h3{font-family:var(--f-display);font-weight:600;font-size:clamp(24px,2.1vw,34px);line-height:1.15;letter-spacing:-.025em;color:var(--ink);transition:color .2s}
+.casec:hover h2,.casec:hover h3{color:var(--accent-ink)}
+.casec__d{display:block;margin-top:10px;font-size:17px;line-height:1.5;max-width:48ch}
+.casec q{display:block;margin-top:14px;font-family:var(--f-display);font-weight:500;font-size:18px;line-height:1.35;color:var(--ink)}
+.casecs--4 .casec__pic{aspect-ratio:4/5}
+.casecs--4 .casec h3{font-size:20px}
+.casecs--4 .casec__d{font-size:15px}
+.casecs--4 .casec q{display:none}
+.cmore{border-top:1px solid var(--line)}
+
+/* index page */
+.chub{padding:calc(var(--hdr) + clamp(40px,5vw,72px)) 0 var(--sec)}
+.chub__head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px clamp(40px,5vw,80px);align-items:end;margin-bottom:clamp(36px,4vw,60px)}
+.casec--lead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:var(--night);border-radius:var(--r-lg);overflow:hidden}
+.casec--lead .casec__pic{border-radius:0;aspect-ratio:auto;height:clamp(420px,44vw,720px)}
+.casec--lead .casec__body{align-self:center;padding:clamp(28px,4vw,72px)}
+.casec--lead h2,.casec--lead:hover h2{color:#fff;font-size:clamp(32px,3.6vw,56px);line-height:1.06}
+.casec--lead .casec__d{color:#C6CEE0;font-size:clamp(17px,1.35vw,20px);margin-top:18px}
+.casec--lead q{color:#fff;font-size:clamp(20px,1.7vw,26px);margin-top:clamp(28px,3vw,48px)}
+
+@media (max-width:1100px){.casecs--4{grid-template-columns:repeat(2,minmax(0,1fr))}.cmps{grid-template-columns:minmax(0,1fr);max-width:720px}}
+@media (max-width:860px){
+  .chero__in{min-height:0;padding-top:28px}
+  .chero__text{width:100%}
+  .chero__pic{position:relative;inset:auto;aspect-ratio:4/5;max-height:64svh;width:100%}
+  .cs__in,.cs--flip .cs__in,.cs--row .cs__text,.cs--compare .cs__text,.cs--route .cs__text,.chub__head,.casec--lead{grid-template-columns:minmax(0,1fr)}
+  .cs--flip .cs__text{order:0}
+  .cs .cph,.cs .cchat{margin-inline:0;max-width:none}
+  .cs .cph--video{max-width:none}
+  .chero__cta{width:100%}
+  .cs__in{gap:28px}
+  .casec--lead .casec__pic{height:auto;aspect-ratio:1/1}
+}
+@media (max-width:620px){
+  .crow{flex-direction:column}
+  .crow .cph{flex:none}
+  .cmp{gap:8px}
+  .cmp__arrow{width:40px;height:40px;padding:10px}
+  .croute{grid-template-columns:minmax(0,1fr)}
+  .croute li{padding:0 0 32px 40px}
+  .croute li:last-child{padding-bottom:0}
+  .croute li:not(:last-child)::after{left:8px;right:auto;top:0;bottom:0;width:2px;height:auto}
+  .casecs{grid-template-columns:minmax(0,1fr)}
+  .casecs--4{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
+  .casecs--4 .casec h3{font-size:17px}
+  .casecs--4 .casec__d{display:none}
+  .ctips .what__points li{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.casec__pic img{transition:none}.casec:hover .casec__pic img{scale:1}}
