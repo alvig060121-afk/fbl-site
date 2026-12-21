@@ -131,3 +131,26 @@
   .ctips .what__points li{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){.casec__pic img{transition:none}.casec:hover .casec__pic img{scale:1}}
+
+/* product pages (tools/goods_pages.py) */
+.gcase{margin-top:clamp(28px,3vw,44px)}
+.gside{margin-top:18px;font-size:clamp(17px,1.3vw,20px);line-height:1.55;max-width:36ch;text-wrap:pretty}
+.gtab table{width:100%;border-collapse:collapse;font-size:17px;line-height:1.5}
+.gtab th,.gtab td{padding:20px 24px 20px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.gtab thead th{font-size:15px;font-weight:500;color:var(--muted);padding-top:0}
+.gtab tbody th{width:24%;font-family:var(--f-display);font-weight:600;color:var(--ink)}
+.gtab td{width:38%}
+.gfaq .what__points{display:block;margin-top:0}
+.gfaq .what__points li{padding:22px 0;border-top:0;border-bottom:1px solid var(--line-2)}
+.gfaq .what__points li:first-child{padding-top:0}
+.gfaq .what__points p{margin-top:8px;font-size:17px;max-width:64ch}
+@media (max-width:760px){
+  .gtab thead{display:none}
+  .gtab table,.gtab tbody,.gtab tr,.gtab th,.gtab td{display:block;width:auto!important}
+  .gtab tr{padding:20px 0;border-bottom:1px solid var(--line)}
+  .gtab tbody tr:first-child{padding-top:0}
+  .gtab th,.gtab td{padding:0;border:0}
+  .gtab tbody th{font-size:20px;margin-bottom:10px}
+  .gtab td+td{margin-top:10px}
+  .gtab td::before{content:attr(data-label);display:block;font-size:14px;color:var(--muted)}
+}
